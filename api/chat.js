@@ -83,7 +83,9 @@ export default async function handler(req, res) {
       let reason = '', detail = '';
       try { const e = JSON.parse(errText)?.error || {}; reason = e.status || ''; detail = String(e.message || '').replace(/AIza[0-9A-Za-z_-]+/g, '[key]').slice(0, 200); } catch {}
       const k = apiKey();
-      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason, detail, keyShape: { length: k.length, startsAIza: k.startsWith('AIza') } });
+      const out = { error: 'Failed to get response from AI.', upstream: r.status, reason, detail };
+      if (!k.startsWith('AIza')) out.keyHint = 'GEMINI_API_KEY should start with AIza';
+      return res.status(502).json(out);
     }
     const data = await r.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
