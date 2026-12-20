@@ -72,11 +72,11 @@ export default async function handler(req, res) {
       }),
     });
     if (!r.ok) {
-      const errText = (await r.text()).slice(0, 500);
-      console.error('Gemini HTTP', r.status, errText);
-      let reason = '';
-      try { reason = JSON.parse(errText)?.error?.status || ''; } catch {}
-      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason });
+      const errText = await r.text();
+      console.error('Gemini HTTP', r.status, errText.slice(0, 1000));
+      let reason = '', detail = '';
+      try { const e = JSON.parse(errText)?.error || {}; reason = e.status || ''; detail = String(e.message || '').replace(/AIza[0-9A-Za-z_-]+/g, '[key]').slice(0, 200); } catch {}
+      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason, detail });
     }
     const data = await r.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
