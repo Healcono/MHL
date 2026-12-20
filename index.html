@@ -7072,6 +7072,7 @@
                     if (x.ok && x.j.response) { add('bot', x.j.response); history.push({ role: 'user', text: q }, { role: 'model', text: x.j.response }); history = history.slice(-10); }
                     else if (x.status === 503) add('bot', 'دستیار هنوز راه‌اندازی نشده است. لطفاً بعداً دوباره امتحان کنید.', 'err');
                     else if (x.status === 429) add('bot', 'تعداد پرسش‌ها زیاد شد. چند دقیقه بعد دوباره امتحان کنید.', 'err');
+                    else if (x.j && (x.j.upstream === 503 || x.j.upstream === 429)) add('bot', 'دستیار الان سرش شلوغ است. چند لحظه بعد دوباره بپرسید.', 'err');
                     else add('bot', 'پاسخ دریافت نشد. لطفاً دوباره امتحان کنید.', 'err');
                 })
                 .catch(function () { typing.remove(); add('bot', 'اتصال برقرار نشد. اینترنت خود را بررسی کنید و دوباره امتحان کنید.', 'err'); })

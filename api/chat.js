@@ -1,6 +1,8 @@
 // Vercel serverless function: «دستیار سورس», a Gemini-backed assistant limited to media health literacy.
 // Needs GEMINI_API_KEY in the Vercel project's environment variables. GEMINI_MODEL is optional.
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+// Tried in order when the main model is busy (503/429/500).
+const FALLBACK_MODELS = ['gemini-3.7-flash', 'gemini-3.5-flash-lite'];
 const MAX_MESSAGE = 600;
 const MAX_HISTORY = 10;
 const RATE_LIMIT = 20; // requests per IP per 10 minutes (best effort, per instance)
@@ -67,16 +69,24 @@ export default async function handler(req, res) {
     .map((m) => ({ role: m.role === 'user' ? 'user' : 'model', parts: [{ text: String(m.text).slice(0, 2000) }] }));
   contents.push({ role: 'user', parts: [{ text: message }] });
 
-  try {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
+  async function call(model, withThinking) {
+    const generationConfig = { temperature: 0.3, maxOutputTokens: 4096 };
+    if (withThinking) generationConfig.thinkingConfig = { thinkingLevel: 'low' };
+    return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey() },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: 'low' } },
-      }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] }, contents, generationConfig }),
     });
+  }
+
+  try {
+    let r;
+    for (const model of [MODEL, ...FALLBACK_MODELS]) {
+      r = await call(model, true);
+      if (r.status === 400 && model !== MODEL) r = await call(model, false); // older models may not take thinkingConfig
+      if (r.ok || ![429, 500, 503, 404].includes(r.status)) break;
+      console.warn('Gemini model busy/unavailable, trying fallback:', model, r.status);
+    }
     if (!r.ok) {
       const errText = await r.text();
       console.error('Gemini HTTP', r.status, errText.slice(0, 1000));
