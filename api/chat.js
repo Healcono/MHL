@@ -6,6 +6,11 @@ const MAX_HISTORY = 10;
 const RATE_LIMIT = 20; // requests per IP per 10 minutes (best effort, per instance)
 const hits = new Map();
 
+// Tolerate stray spaces, quotes or a pasted 'GEMINI_API_KEY=' prefix in the Vercel setting.
+function apiKey() {
+  return String(process.env.GEMINI_API_KEY || '').trim().replace(/^GEMINI_API_KEY\s*=\s*/, '').replace(/^['"]|['"]$/g, '').trim();
+}
+
 const SYSTEM_INSTRUCTION = `تو «دستیار سورس» هستی، دستیار آموزشی دورهٔ «سواد سلامت رسانه‌ای» (سورس) در دانشگاه تربیت مدرس.
 
 حوزهٔ کاری تو فقط این‌هاست:
@@ -42,7 +47,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed.' });
   }
-  if (!process.env.GEMINI_API_KEY) {
+  if (!apiKey()) {
     return res.status(503).json({ error: 'AI is not configured.' });
   }
   if (limited(clientIp(req))) {
@@ -65,7 +70,7 @@ export default async function handler(req, res) {
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(MODEL)}:generateContent`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey() },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents,
@@ -77,7 +82,8 @@ export default async function handler(req, res) {
       console.error('Gemini HTTP', r.status, errText.slice(0, 1000));
       let reason = '', detail = '';
       try { const e = JSON.parse(errText)?.error || {}; reason = e.status || ''; detail = String(e.message || '').replace(/AIza[0-9A-Za-z_-]+/g, '[key]').slice(0, 200); } catch {}
-      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason, detail });
+      const k = apiKey();
+      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason, detail, keyShape: { length: k.length, startsAIza: k.startsWith('AIza') } });
     }
     const data = await r.json();
     const parts = data?.candidates?.[0]?.content?.parts || [];
