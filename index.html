@@ -9,14 +9,19 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="/html2pdf.bundle.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';"></script>
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+    <link rel="preload" href="/fonts/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+        /* B Nazanin is used when installed on the device; it can't be licensed for web embedding, so Noto Naskh Arabic (OFL) is bundled as the fallback. */
+        @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2'); font-weight: 100 500; font-display: swap; }
+        @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+    </style>
 
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Vazirmatn', 'sans-serif'] },
+                    fontFamily: { sans: ['B Nazanin', 'BNazanin', 'Nazanin', 'Noto Naskh Arabic Web', 'serif'], serif: ['B Nazanin', 'BNazanin', 'Nazanin', 'Noto Naskh Arabic Web', 'serif'] },
                     colors: {
                         aubergine: {
                             50: '#F3F8F9', 100: '#E5F1F2', 200: '#CDE9ED', 300: '#ADD4D8',
@@ -129,7 +134,7 @@
             color: #1D2223; 
             margin: 0; 
             padding: 0; 
-            font-family: 'Vazirmatn', sans-serif; 
+            font-family: 'B Nazanin', 'BNazanin', 'B Nazanin Bold', 'Nazanin', 'Noto Naskh Arabic Web', serif; font-size: 17px; 
             -webkit-font-smoothing: antialiased; 
             background-image: 
                 radial-gradient(circle at 85% 15%, rgba(74,125,131, 0.07), transparent 36%),
@@ -500,6 +505,7 @@
         html.dark #app-root .bg-health-50, html.dark #app-root .bg-health-100, html.dark #app-root .bg-purple-50, html.dark #app-root .bg-teal-50 { background-color: rgba(63,184,192,.08) !important; }
         html.dark #app-root .bg-health-50 *, html.dark #app-root .bg-purple-50 * { color: #DCEBEA !important; }
         html.dark #app-root [class*="from-[#FAF8F6]"], html.dark #app-root [class*="from-[#F0FDF4]"], html.dark #app-root [class*="from-white"], html.dark #app-root [class*="from-slate-50"], html.dark #app-root [class*="from-slate-100"] { background-image: none !important; background-color: rgba(10,32,36,.55) !important; }
+        button, input, textarea, select { font-family: inherit !important; }
         /* Lens accents */
         .prose h3 { border-right-color: var(--lens-amber) !important; }
         .lens-source { margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 1rem; font-size: .85rem; line-height: 1.9; background: rgba(36,103,109,.06); border: 1px dashed rgba(36,103,109,.3); }
@@ -4326,7 +4332,7 @@
             }).join('');
 
             return `
-                <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 24px 28px; background: #ffffff; color: #0f172a; font-family: 'Vazirmatn', sans-serif; direction: rtl; text-align: right; box-sizing: border-box;">
+                <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 24px 28px; background: #ffffff; color: #0f172a; font-family: 'B Nazanin', 'BNazanin', 'B Nazanin Bold', 'Nazanin', 'Noto Naskh Arabic Web', serif; font-size: 17px; direction: rtl; text-align: right; box-sizing: border-box;">
                     <!-- Academic Header -->
                     <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #065f46; padding-bottom: 12px; margin-bottom: 14px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
