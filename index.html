@@ -544,6 +544,45 @@
         @keyframes spSlide { from { transform: translateX(-30%); } to { transform: translateX(30%); } }
         @media (prefers-reduced-motion: reduce) { #source-splash * { animation-duration: .01s !important; animation-iteration-count: 1 !important; } }
         @media (max-width: 480px) { #source-splash .sp-title { font-size: 2rem; } #source-splash .sp-stage { width: 180px; height: 180px; } }
+
+        /* ===== دستیار سورس ===== */
+        #sors-fab { position: fixed; left: 24px; bottom: 96px; z-index: 60; display: flex; align-items: center; gap: .5rem; padding: .7rem 1.1rem .7rem .8rem; border-radius: 999px; background: #212325; color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 12px 30px -8px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.12); cursor: pointer; transition: transform .2s ease; }
+        #sors-fab:hover { transform: translateY(-2px); }
+        #sors-fab img { width: 30px; height: 30px; border-radius: 50%; background: #fff; padding: 3px; }
+        #sors-fab .dot { width: 8px; height: 8px; border-radius: 50%; background: #EF3746; box-shadow: 0 0 0 0 rgba(239,55,70,.6); animation: sorsPulse 2s infinite; }
+        @keyframes sorsPulse { 70% { box-shadow: 0 0 0 10px rgba(239,55,70,0); } 100% { box-shadow: 0 0 0 0 rgba(239,55,70,0); } }
+        #sors-chat { position: fixed; left: 24px; bottom: 96px; z-index: 61; width: min(400px, calc(100vw - 32px)); height: min(600px, calc(100vh - 130px)); display: none; flex-direction: column; border-radius: 1.5rem; overflow: hidden;
+            background: rgba(250,250,248,.86); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); border: 1px solid rgba(33,35,37,.14); box-shadow: 0 30px 70px -20px rgba(0,0,0,.45); }
+        #sors-chat.open { display: flex; animation: sorsIn .25s ease; }
+        @keyframes sorsIn { from { opacity: 0; transform: translateY(12px) scale(.98); } }
+        #sors-chat header { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; background: #212325; color: #fff; }
+        #sors-chat header img { width: 38px; height: 38px; border-radius: 50%; background: #fff; padding: 4px; }
+        #sors-chat header b { display: block; font-size: 1.05rem; }
+        #sors-chat header small { display: block; font-size: .75rem; opacity: .7; }
+        #sors-chat header button { margin-right: auto; background: rgba(255,255,255,.1); border-radius: 10px; width: 34px; height: 34px; color: #fff; font-size: 20px; line-height: 1; }
+        #sors-msgs { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .7rem; scrollbar-width: thin !important; }
+        .sors-m { max-width: 88%; padding: .65rem .9rem; border-radius: 1.1rem; line-height: 1.95; font-size: .98rem; white-space: pre-wrap; word-wrap: break-word; }
+        .sors-m.user { align-self: flex-start; background: #212325; color: #fff; border-bottom-right-radius: .35rem; }
+        .sors-m.bot { align-self: flex-end; background: #fff; color: #212325; border: 1px solid rgba(33,35,37,.1); border-bottom-left-radius: .35rem; }
+        .sors-m.bot a { color: #C42633; text-decoration: underline; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+        .sors-m.err { background: #FDECEE; color: #8F1621; border-color: #F5C2C7; }
+        .sors-typing span { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #9A9CA0; animation: sorsDot 1.2s infinite; }
+        .sors-typing span:nth-child(2) { animation-delay: .15s; } .sors-typing span:nth-child(3) { animation-delay: .3s; }
+        @keyframes sorsDot { 50% { transform: translateY(-5px); opacity: .5; } }
+        #sors-sugs { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 1rem .6rem; }
+        #sors-sugs button { font-size: .8rem; padding: .35rem .75rem; border-radius: 999px; border: 1px solid rgba(239,55,70,.35); color: #B81F2C; background: rgba(239,55,70,.06); }
+        #sors-form { display: flex; gap: .5rem; padding: .7rem; border-top: 1px solid rgba(33,35,37,.1); background: rgba(255,255,255,.6); }
+        #sors-form textarea { flex: 1; resize: none; border-radius: .9rem; border: 1px solid rgba(33,35,37,.18); padding: .55rem .8rem; font-size: .95rem; max-height: 110px; background: #fff; color: #212325; outline: none; }
+        #sors-form textarea:focus { border-color: #EF3746; }
+        #sors-form button { width: 44px; border-radius: .9rem; background: #EF3746; color: #fff; display: flex; align-items: center; justify-content: center; }
+        #sors-form button:disabled { opacity: .5; }
+        #sors-note { font-size: .68rem; color: #6B6D71; text-align: center; padding: 0 .8rem .55rem; background: rgba(255,255,255,.6); }
+        html.dark #sors-chat { background: rgba(18,19,20,.9); border-color: rgba(255,255,255,.1); }
+        html.dark .sors-m.bot { background: #26282B; color: #ECECEC; border-color: rgba(255,255,255,.08); }
+        html.dark .sors-m.bot a { color: #FF8A94; }
+        html.dark #sors-form, html.dark #sors-note { background: rgba(0,0,0,.25); }
+        html.dark #sors-form textarea { background: #1B1C1E; color: #ECECEC; border-color: rgba(255,255,255,.15); }
+        @media (max-width: 640px) { #sors-fab { left: 14px; bottom: 84px; padding: .6rem; } #sors-fab .lbl { display: none; } #sors-chat { left: 8px; right: 8px; bottom: 8px; width: auto; height: calc(100vh - 16px); } }
         /* Lens accents */
         .prose h3 { border-right-color: var(--lens-amber) !important; }
         .lens-source { margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 1rem; font-size: .85rem; line-height: 1.9; background: rgba(51,54,58,.06); border: 1px dashed rgba(51,54,58,.3); }
@@ -6988,6 +7027,62 @@
         // Start App
         init();
 
+    </script>
+
+    <button id="sors-fab" type="button" aria-label="گفتگو با دستیار سورس" aria-controls="sors-chat" aria-expanded="false"><img src="/img/source-mark.webp" alt="" /><span class="lbl">دستیار سورس</span><span class="dot"></span></button>
+    <section id="sors-chat" role="dialog" aria-label="دستیار سورس" aria-modal="false">
+        <header><img src="/img/source-mark.webp" alt="" /><div><b>دستیار سورس</b><small>پاسخ علمی دربارهٔ سواد سلامت رسانه‌ای</small></div><button type="button" id="sors-close" aria-label="بستن">×</button></header>
+        <div id="sors-msgs" aria-live="polite"></div>
+        <div id="sors-sugs"></div>
+        <form id="sors-form" autocomplete="off"><textarea id="sors-input" rows="1" maxlength="600" placeholder="سؤال یا ادعای سلامتی را بنویسید..."></textarea><button type="submit" id="sors-send" aria-label="ارسال"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button></form>
+        <div id="sors-note">دستیار هوش مصنوعی ممکن است اشتباه کند؛ جای مشاورهٔ پزشکی را نمی‌گیرد.</div>
+    </section>
+    <script>
+    (function () {
+        var fab = document.getElementById('sors-fab'), box = document.getElementById('sors-chat'), msgs = document.getElementById('sors-msgs'),
+            form = document.getElementById('sors-form'), input = document.getElementById('sors-input'), send = document.getElementById('sors-send'), sugs = document.getElementById('sors-sugs');
+        var history = [], busy = false;
+        var SUGG = ['اینفودمیک یعنی چه؟', 'این ادعا را بررسی کن: «آب‌لیمو داغ سرطان را درمان می‌کند»', 'روش SIFT را ساده توضیح بده', 'فرق خطر نسبی و مطلق چیست؟'];
+        function esc(s) { return s.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+        function fmt(s) {
+            return esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+                .replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+        }
+        function add(role, text, cls) {
+            var d = document.createElement('div'); d.className = 'sors-m ' + role + (cls ? ' ' + cls : '');
+            if (role === 'bot') d.innerHTML = fmt(text); else d.textContent = text;
+            msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d;
+        }
+        function renderSugs() { sugs.innerHTML = ''; if (history.length) return; SUGG.forEach(function (q) { var b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = function () { ask(q); }; sugs.appendChild(b); }); }
+        function open(v) {
+            box.classList.toggle('open', v); fab.style.display = v ? 'none' : ''; fab.setAttribute('aria-expanded', v);
+            if (v && !msgs.childElementCount) { add('bot', 'سلام! من دستیار سورس هستم. دربارهٔ سواد سلامت رسانه‌ای سؤال بپرسید، یا یک خبر و ادعای سلامت را بفرستید تا با هم مرحله‌به‌مرحله بررسی‌اش کنیم.'); renderSugs(); }
+            if (v) setTimeout(function () { input.focus(); }, 50);
+        }
+        function ask(q) {
+            q = (q || '').trim(); if (!q || busy) return;
+            busy = true; send.disabled = true; sugs.innerHTML = '';
+            add('user', q); input.value = ''; input.style.height = '';
+            var typing = add('bot', ''); typing.innerHTML = '<span class="sors-typing"><span></span><span></span><span></span></span>';
+            fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: q, history: history }) })
+                .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+                .then(function (x) {
+                    typing.remove();
+                    if (x.ok && x.j.response) { add('bot', x.j.response); history.push({ role: 'user', text: q }, { role: 'model', text: x.j.response }); history = history.slice(-10); }
+                    else if (x.status === 503) add('bot', 'دستیار هنوز راه‌اندازی نشده است. لطفاً بعداً دوباره امتحان کنید.', 'err');
+                    else if (x.status === 429) add('bot', 'تعداد پرسش‌ها زیاد شد. چند دقیقه بعد دوباره امتحان کنید.', 'err');
+                    else add('bot', 'پاسخ دریافت نشد. لطفاً دوباره امتحان کنید.', 'err');
+                })
+                .catch(function () { typing.remove(); add('bot', 'اتصال برقرار نشد. اینترنت خود را بررسی کنید و دوباره امتحان کنید.', 'err'); })
+                .finally(function () { busy = false; send.disabled = false; });
+        }
+        fab.addEventListener('click', function () { open(true); });
+        document.getElementById('sors-close').addEventListener('click', function () { open(false); });
+        form.addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(input.value); } });
+        input.addEventListener('input', function () { input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 110) + 'px'; });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('open')) open(false); });
+    })();
     </script>
 </body>
 </html>
