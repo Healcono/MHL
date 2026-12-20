@@ -68,13 +68,23 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
         contents,
-        generationConfig: { temperature: 0.3, maxOutputTokens: 900 },
+        generationConfig: { temperature: 0.3, maxOutputTokens: 4096, thinkingConfig: { thinkingLevel: 'low' } },
       }),
     });
-    if (!r.ok) throw new Error(`Gemini HTTP ${r.status}: ${(await r.text()).slice(0, 300)}`);
+    if (!r.ok) {
+      const errText = (await r.text()).slice(0, 500);
+      console.error('Gemini HTTP', r.status, errText);
+      let reason = '';
+      try { reason = JSON.parse(errText)?.error?.status || ''; } catch {}
+      return res.status(502).json({ error: 'Failed to get response from AI.', upstream: r.status, reason });
+    }
     const data = await r.json();
-    const text = (data?.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('').trim();
-    if (!text) throw new Error('Empty response');
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const text = parts.filter((p) => !p.thought).map((p) => p.text || '').join('').trim();
+    if (!text) {
+      console.error('Gemini empty response', JSON.stringify(data).slice(0, 500));
+      return res.status(502).json({ error: 'Failed to get response from AI.', reason: data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || 'EMPTY' });
+    }
     return res.status(200).json({ response: text });
   } catch (error) {
     console.error('SORS assistant error:', error);
