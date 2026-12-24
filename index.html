@@ -16,7 +16,12 @@
         /* B Nazanin is used when installed on the device; it can't be licensed for web embedding, so Noto Naskh Arabic (OFL) is bundled as the fallback. */
         @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2'); font-weight: 100 500; font-display: swap; }
         @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
-    </style>
+    .hc-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:999px;font-size:14px;font-weight:500;color:inherit;text-decoration:none;white-space:nowrap}
+.hc-back:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
+.hc-back:focus-visible,.hc-links a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hc-bar{direction:rtl;padding:6px 16px}
+@media print{.hc-back,.hc-bar{display:none!important}}
+</style>
 
     <script>
         tailwind.config = {
@@ -5612,6 +5617,8 @@
                         </div>
                     </div>
 
+                    <div class="px-4 py-2 border-b border-[rgba(51,54,58,0.10)] bg-[#FAF8F6] text-[#33363A] flex-shrink-0"><a class="hc-back" href="https://healcono.vercel.app/"><span aria-hidden="true">→</span>بازگشت به کافه هلکانو</a></div>
+
                     <!-- Search Box -->
                     <div class="p-3 border-b border-[rgba(51,54,58,0.10)] bg-[#F1EFEC]/80 flex-shrink-0">
                         <div class="relative">
@@ -6732,9 +6739,27 @@
                                 </div>
                                 <span class="font-mono text-[11px] truncate">healcono@gmail.com</span>
                             </a>
-                            <a href="https://instagram.com/healthcono" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-[#33363A]/60 p-2.5 rounded-xl border border-white/10 transition-all group" dir="ltr">
+                            <a href="https://t.me/healcono" aria-label="تلگرام @healcono" title="تلگرام" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-[#33363A]/60 p-2.5 rounded-xl border border-white/10 transition-all group" dir="ltr">
                                 <div class="w-6 h-6 rounded-lg bg-white/15 group-hover:bg-white/25 flex items-center justify-center text-[#E3E4E6] flex-shrink-0 transition-colors">
-                                    <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold truncate">@healcono</span>
+                            </a>
+                            <a href="https://www.youtube.com/@healcono" aria-label="یوتیوب @healcono" title="یوتیوب" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-[#33363A]/60 p-2.5 rounded-xl border border-white/10 transition-all group" dir="ltr">
+                                <div class="w-6 h-6 rounded-lg bg-white/15 group-hover:bg-white/25 flex items-center justify-center text-[#E3E4E6] flex-shrink-0 transition-colors">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12c0-3 .3-5 1-5.7C4.3 5.5 7 5 12 5s7.7.5 8.5 1.3c.7.7 1 2.7 1 5.7s-.3 5-1 5.7c-.8.8-3.5 1.3-8.5 1.3s-7.7-.5-8.5-1.3c-.7-.7-1-2.7-1-5.7zM10 9v6l5-3z"/></svg>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold truncate">@healcono</span>
+                            </a>
+                            <a href="https://www.aparat.com/Healcono" aria-label="آپارات Healcono" title="آپارات" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-[#33363A]/60 p-2.5 rounded-xl border border-white/10 transition-all group" dir="ltr">
+                                <div class="w-6 h-6 rounded-lg bg-white/15 group-hover:bg-white/25 flex items-center justify-center text-[#E3E4E6] flex-shrink-0 transition-colors">
+                                    <i data-lucide="clapperboard" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <span class="font-mono text-[11px] font-semibold truncate">Healcono</span>
+                            </a>
+                            <a href="https://instagram.com/healthcono" aria-label="اینستاگرام @healthcono" title="اینستاگرام" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 text-xs text-white/90 hover:text-white bg-white/10 hover:bg-[#33363A]/60 p-2.5 rounded-xl border border-white/10 transition-all group" dir="ltr">
+                                <div class="w-6 h-6 rounded-lg bg-white/15 group-hover:bg-white/25 flex items-center justify-center text-[#E3E4E6] flex-shrink-0 transition-colors">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg>
                                 </div>
                                 <span class="font-mono text-[11px] font-semibold truncate">@healthcono</span>
                             </a>
