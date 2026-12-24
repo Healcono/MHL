@@ -11,11 +11,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="/html2pdf.bundle.min.js" onerror="this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';"></script>
-    <link rel="preload" href="/fonts/noto-naskh-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin />
     <style>
-        /* B Nazanin is used when installed on the device; it can't be licensed for web embedding, so Noto Naskh Arabic (OFL) is bundled as the fallback. */
-        @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-400-normal.woff2') format('woff2'); font-weight: 100 500; font-display: swap; }
-        @font-face { font-family: 'Noto Naskh Arabic Web'; src: url('/fonts/noto-naskh-arabic-arabic-700-normal.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+        @font-face { font-family: 'Vazirmatn'; src: url('/fonts/vazirmatn.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
     </style>
 
     <script>
@@ -23,7 +21,7 @@
             darkMode: 'class',
             theme: {
                 extend: {
-                    fontFamily: { sans: ['B Nazanin', 'BNazanin', 'Nazanin', 'Noto Naskh Arabic Web', 'serif'], serif: ['B Nazanin', 'BNazanin', 'Nazanin', 'Noto Naskh Arabic Web', 'serif'] },
+                    fontFamily: { sans: ['Vazirmatn', 'Tahoma', 'sans-serif'], serif: ['Vazirmatn', 'Tahoma', 'sans-serif'], mono: ['Vazirmatn', 'Tahoma', 'sans-serif'] },
                     colors: {
                         aubergine: {
                             50: '#F6F6F6', 100: '#EBEBEC', 200: '#DBDDDF', 300: '#8D9197',
@@ -136,7 +134,7 @@
             color: #181818; 
             margin: 0; 
             padding: 0; 
-            font-family: 'B Nazanin', 'BNazanin', 'B Nazanin Bold', 'Nazanin', 'Noto Naskh Arabic Web', serif; font-size: 17px; 
+            font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 17px; 
             -webkit-font-smoothing: antialiased; 
             background-image: 
                 radial-gradient(circle at 85% 15%, rgba(74,76,79, 0.07), transparent 36%),
@@ -601,7 +599,7 @@
             <div class="sp-scan"></div><div class="sp-ring"></div><div class="sp-ring r2"></div><div class="sp-ring r3"></div>
             <div class="sp-logo"><img src="/img/source-mark.webp" alt="لوگوی سورس" onerror="this.remove();document.getElementById('sp-word').style.display='block'" /><svg id="sp-word" style="display:none" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#212325" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/><path d="M8 10.5l2 2 3.5-4" stroke="#EF3746"/></svg></div>
         </div>
-        <div class="sp-title"><b>سورس</b> <span style="font-family:Georgia,serif;letter-spacing:.25em;font-weight:400;font-size:.55em;color:#9FD3C7;vertical-align:middle">SORS</span></div>
+        <div class="sp-title"><b>سورس</b> <span style="font-family:inherit;letter-spacing:.25em;font-weight:400;font-size:.55em;color:#9FD3C7;vertical-align:middle">SORS</span></div>
         <div class="sp-sub">سواد سلامت رسانه‌ای</div>
         <div class="sp-claims" aria-hidden="true"><span>منبع</span><span>تاریخ</span><span>نویسنده</span><span>شاهد</span></div>
         <div class="sp-bar" aria-hidden="true"><i></i></div>
@@ -4441,7 +4439,7 @@
             }).join('');
 
             return `
-                <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 24px 28px; background: #ffffff; color: #0f172a; font-family: 'B Nazanin', 'BNazanin', 'B Nazanin Bold', 'Nazanin', 'Noto Naskh Arabic Web', serif; font-size: 17px; direction: rtl; text-align: right; box-sizing: border-box;">
+                <div style="width: 100%; max-width: 800px; margin: 0 auto; padding: 24px 28px; background: #ffffff; color: #0f172a; font-family: 'Vazirmatn', Tahoma, sans-serif; font-size: 17px; direction: rtl; text-align: right; box-sizing: border-box;">
                     <!-- Academic Header -->
                     <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 2.5px solid #22252A; padding-bottom: 12px; margin-bottom: 14px;">
                         <div style="display: flex; align-items: center; gap: 12px;">
@@ -4462,7 +4460,7 @@
                         </div>
                         <div style="text-align: right; font-size: 9px; color: #475569; line-height: 1.6; border: 1px solid #9DA0A4; border-radius: 8px; padding: 5px 8px; background-color: #FAFAFA; min-width: 125px;">
                             <div><strong>تاریخ صدور:</strong> ${persianDate}</div>
-                            <div><strong>کد رهگیری:</strong> <span style="font-family: monospace; font-weight: bold;">${reportCode}</span></div>
+                            <div><strong>کد رهگیری:</strong> <span style="font-family: inherit; font-weight: bold;">${reportCode}</span></div>
                             <div><strong>اصالت مدرک:</strong> <span style="color: #16a34a; font-weight: bold;">ثبت سیستمی</span></div>
                         </div>
                     </div>
